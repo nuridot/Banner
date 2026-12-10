@@ -27,7 +27,8 @@ npm test
 
 - 홈페이지: https://nuridot.com/
 - 이전 주소 `https://semo-jum.com/`는 경로와 쿼리를 유지해 새 도메인으로 영구 이동합니다 (HTTP 308).
-- Windows 설치 파일: https://github.com/nuridot/Semojum/releases/latest/download/Semojum-win-x64.msi
+- Windows 설치 파일: https://github.com/nuridot/Semojum/releases/latest/download/Nuridot-win-x64.msi
+  - GitHub가 지정한 최신 정식 릴리즈의 `Nuridot-win-x64.msi`를 바로 내려받습니다. 새 릴리즈에서도 이 파일명을 유지하면 홈페이지를 다시 배포할 필요가 없습니다.
 - 문의: `POST https://api.semojum.app/api/public/inquiries`
   - 문의 유형은 구매 문의(`PURCHASE`), 체험 문의(`TRIAL`), 건의사항(`SUGGESTION`), 기타 (직접 입력)(`ETC`)입니다.
   - 기타 선택 시 유형을 직접 입력해야 하며, 입력값은 `title`에 저장합니다. 그 외 유형은 유형 이름을 제목으로 보냅니다.
