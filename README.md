@@ -27,7 +27,8 @@ npm test
 
 - 홈페이지: https://nuridot.com/
 - 이전 주소 `https://semo-jum.com/`는 경로와 쿼리를 유지해 새 도메인으로 영구 이동합니다 (HTTP 308).
-- Windows 설치 파일: https://github.com/nuridot/Semojum/releases/latest/download/Semojum-win-x64.msi
+- Windows 설치 파일: https://github.com/nuridot/Semojum/releases/latest/download/Nuridot-win-x64.msi
+  - GitHub가 지정한 최신 정식 릴리즈의 `Nuridot-win-x64.msi`를 바로 내려받습니다. 새 릴리즈에서도 이 파일명을 유지하면 홈페이지를 다시 배포할 필요가 없습니다.
 - 문의: `POST https://api.semojum.app/api/public/inquiries`
   - 문의 유형은 구매 문의(`PURCHASE`), 체험 문의(`TRIAL`), 건의사항(`SUGGESTION`), 기타 (직접 입력)(`ETC`)입니다.
   - 기타 선택 시 유형을 직접 입력해야 하며, 입력값은 `title`에 저장합니다. 그 외 유형은 유형 이름을 제목으로 보냅니다.
@@ -41,14 +42,18 @@ npm test
 기존 프로젝트·서비스·리전을 명시하여 배포합니다. 공개 접근 및 서비스 리소스 설정은 유지합니다.
 
 ```sh
-gcloud run deploy semojum-web --source . --project semojum-website --region asia-northeast1 --account contact@semo-jum.com --quiet
+gcloud run deploy semojum-web --source . --project nuridot --region asia-northeast1 --account contact@nuridot.com --quiet
 ```
+
+- 운영 환경: Google Cloud 프로젝트 `nuridot`, 리전 `asia-northeast1`, Cloud Run 서비스 `semojum-web`, 배포 계정 `contact@nuridot.com`.
+- 이전 환경(프로젝트 `semojum-website`, 계정 `contact@semo-jum.com`)의 같은 이름 서비스는 `nuridot.com`에 연결되어 있지 않습니다. 그쪽에 배포해도 운영 사이트는 바뀌지 않습니다.
+- 배포 뒤에는 명령의 성공 메시지가 아니라 `https://nuridot.com/`의 응답으로 반영을 확인합니다.
 
 누락된 경로는 404를 반환합니다. HTML과 이름이 고정된 `assets/`는 재검증하여 업데이트를 즉시 반영합니다.
 
 ### nuridot.com 도메인 연결
 
-Cloud Run 도메인 매핑은 `semojum-website` 프로젝트의 `asia-northeast1` 리전에서 `semojum-web` 서비스를 가리킵니다. Cloudflare에는 루트 도메인의 다음 레코드를 DNS only, TTL 300초로 등록했습니다. 기존 MX, SPF, DKIM, Google 소유권 확인 TXT는 유지합니다.
+Cloud Run 도메인 매핑은 `nuridot` 프로젝트의 `asia-northeast1` 리전에서 `semojum-web` 서비스를 가리킵니다. Cloudflare에는 루트 도메인의 다음 레코드를 DNS only, TTL 300초로 등록했습니다. 기존 MX, SPF, DKIM, Google 소유권 확인 TXT는 유지합니다.
 
 - A: `216.239.32.21`, `216.239.34.21`, `216.239.36.21`, `216.239.38.21`
 - AAAA: `2001:4860:4802:32::15`, `2001:4860:4802:34::15`, `2001:4860:4802:36::15`, `2001:4860:4802:38::15`
